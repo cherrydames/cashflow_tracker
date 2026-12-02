@@ -22,6 +22,12 @@ def balance_input():
     return last_balance, new_balance
 
 
+def kinds():
+    user_input = input("Input a category (food, drink, etc): ")
+    category_list = user_input
+    return category_list
+
+
 def balance_addition(last_balance, new_balance):
     return last_balance + new_balance
 
@@ -41,6 +47,7 @@ while True:
     LAST, NEW = balance_input()
     ADDITION = balance_addition(LAST, NEW)
     MINUS = balance_minus(LAST, NEW)
+    ITEM = kinds()
     option = input("Input (+) or (-) to calculate\t: ")
     if option == "+":
         balance_addition(LAST, NEW)
@@ -58,11 +65,11 @@ with open("balance.csv", "a", newline="") as file:
     writer = csv.writer(file)
     if option == "+":
         option = "inflow"
-        writer.writerow([DATE, ADDITION, option])
+        writer.writerow([DATE, ADDITION, option, ITEM])
     else:
         option == "-"
         option = "outflow"
-        writer.writerow([DATE, MINUS, option])
+        writer.writerow([DATE, MINUS, option, ITEM])
 with open("balance.csv") as file:
     for r in csv.reader(file):
         print(r)
