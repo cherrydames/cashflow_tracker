@@ -1,5 +1,32 @@
 import datetime as dt
 import csv
+import os
+
+
+def load_expense():
+    if not os.path.exists("balance.csv"):
+        return []
+
+    loaded = []
+    with open("balance.csv", mode="r") as file:
+        reader = csv.reader(file)
+        for row in reader:
+            if len(row) == 0:
+                continue
+
+            loaded.append({
+                "date": row[0],
+                "amount": row[1],
+                "category": row[2],
+                "item": row[3] if len(row) > 3 else ""
+            })
+    return loaded
+
+
+expenses = []
+
+expenses = load_expense()
+print(f"Loaded {len(expenses)} expense from last time.")
 
 
 def head():
